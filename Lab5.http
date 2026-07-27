@@ -1,0 +1,58 @@
+@Lab5_HostAddress = https://localhost:7139
+
+### Get all events
+GET {{Lab5_HostAddress}}/api/events
+Accept: application/json
+
+###
+
+### Get event by id
+GET {{Lab5_HostAddress}}/api/events/1
+Accept: application/json
+
+###
+
+### Create event
+POST {{Lab5_HostAddress}}/api/events
+Content-Type: application/json
+
+{
+  "title": "New Workshop",
+  "description": "Hands-on ASP.NET Core workshop.",
+  "date": "2026-08-15",
+  "location": "Algonquin College"
+}
+
+###
+
+### Update event
+PUT {{Lab5_HostAddress}}/api/events/1
+Content-Type: application/json
+
+{
+  "title": "Updated Tech Conference",
+  "description": "Updated description.",
+  "date": "2026-09-01",
+  "location": "Ottawa"
+}
+
+###
+
+### Register attendee
+POST {{Lab5_HostAddress}}/api/events/1/attendees
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@test.com"
+}
+
+###
+
+### Unregister attendee
+DELETE {{Lab5_HostAddress}}/api/events/1/attendees/1
+
+###
+
+### Delete event
+DELETE {{Lab5_HostAddress}}/api/events/1
